@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "tool-timer-stop",
+      "description": "On every PostToolUse, pairs the call with its start time and appends duration_ms to tool-durations.jsonl.",
+      "trigger": "PostToolUse",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .kiro/hooks/scripts/tool-timer.ps1 stop"
+      },
+      "timeout": 15,
+      "enabled": false
+    }
+  ]
+}

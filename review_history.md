@@ -6,3 +6,15 @@
 - PR: v3.2.1 draft (commits d9e83ac..c2cbbbc since v1.0.0, plus #1 Test pr)
 - Top finding: No user-facing changes; all items internal and excluded. Exposed secret removed in d9e83ac but still in git history, needs rotation
 - Severity: Medium
+- Date: 2026-11-30
+- PR: #1 Test pr
+- Top finding: AGENTS.md removes the Guardrails section; draft-release-notes drops the grouping step without a replacement
+- Severity: Medium
+- Date: 2026-11-30
+- PR: #2 Test PR ucun deyishiklik2
+- Top finding: draft-release-notes drops step 4, losing the one-sentence and "do not invent details" rules for drafted entries
+- Severity: Medium
+- Date: 2026-11-30
+- PR: #1 Test pr
+- Top finding: draft-release-notes replaces the Features/Fixes/Improvements grouping step with description cleanup
+- Severity: Medium

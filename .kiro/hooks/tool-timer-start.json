@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "tool-timer-start",
+      "description": "Records the start time of every tool call (PreToolUse). Paired with tool-timer-stop.",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .kiro/hooks/scripts/tool-timer.ps1 start"
+      },
+      "timeout": 15,
+      "enabled": false
+    }
+  ]
+}

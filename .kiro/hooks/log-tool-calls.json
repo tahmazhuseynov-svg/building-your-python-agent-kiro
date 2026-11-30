@@ -3,11 +3,13 @@
   "hooks": [
     {
       "name": "log-tool-calls",
+      "description": "Windows port of '(cat; echo) >> run-log.jsonl': appends the PostToolUse event JSON from STDIN as one line.",
       "trigger": "PostToolUse",
       "action": {
         "type": "command",
-        "command": "(cat; echo) >> run-log.jsonl"
-      }
+        "command": "powershell -NoProfile -Command \"[IO.File]::AppendAllText('run-log.jsonl', [Console]::In.ReadToEnd().Trim() + [Environment]::NewLine)\""
+      },
+      "enabled": false
     }
   ]
 }

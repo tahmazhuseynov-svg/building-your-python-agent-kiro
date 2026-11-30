@@ -2,3 +2,6 @@
 # access token) is listed here so it is never committed. In Kiro this is
 # .kiro/settings/mcp.json (workspace) or ~/.kiro/settings/mcp.json (user).
 .kiro/settings/mcp.json
+
+# Transient start-time queues written by the tool-timer hooks
+.kiro/tool-timers/
