@@ -1,6 +1,6 @@
 # ADR-003: Access data through repositories, not the API client directly
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2025-11-03
 - Deciders: Python team
 

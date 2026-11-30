@@ -1,0 +1,14 @@
+{ 
+    "version": "v1", 
+    "hooks": 
+    [    
+        {      
+            "name": "Lint markdown on stop",      
+            "trigger": "AgentStop",      "action": 
+            { 
+                "type": "command", 
+                "command": "markdownlint-cli2 '**/*.md'"
+            }    
+        }  
+    ]
+}
