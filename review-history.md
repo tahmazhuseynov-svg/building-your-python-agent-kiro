@@ -1,0 +1,4 @@
+- Date: 2026-11-27
+- PR: #1 Test pr
+- Top finding: No labels or description; classified as chore and excluded from v1.0.0 notes
+- Severity: Low
