@@ -2,3 +2,7 @@
 - PR: #1 Test pr
 - Top finding: No labels or description; classified as chore and excluded from v1.0.0 notes
 - Severity: Low
+- Date: 2026-11-30
+- PR: v3.2.1 draft (commits d9e83ac..c2cbbbc since v1.0.0, plus #1 Test pr)
+- Top finding: No user-facing changes; all items internal and excluded. Exposed secret removed in d9e83ac but still in git history, needs rotation
+- Severity: Medium
