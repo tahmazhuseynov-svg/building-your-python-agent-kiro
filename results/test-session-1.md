@@ -72,68 +72,6 @@ ADR-004-dependency-injection.md
 Run Command
 Get-ChildItem .kiro -Recurse -File | ForEach-Object { "=== $($_.FullName)"; Get-Content $_.FullName }
 === C:\Users\tetahmaz\kiro\building-your-python-agent-kiro\.kiro\agents\architecture-reviewer.md
----
-name: architecture-reviewer
-description: "[PLACEHOLDER] вЂ” layered architecture, repository pattern, configuration, dependency injection; when to use"
-tools: [PLACEHOLDER]   # YAML list, e.g. ["read"]
-model: "[PLACEHOLDER]"
-resources: [PLACEHOLDER]   # preload the architecture-guidelines skill, e.g. ["skill://.kiro/skills/architecture-guidelines/SKILL.md"]
----
-
-[PLACEHOLDER]
-=== C:\Users\tetahmaz\kiro\building-your-python-agent-kiro\.kiro\agents\security-reviewer.md
----
-name: security-reviewer
-description: "[PLACEHOLDER] вЂ” hardcoded credentials, unsafe API usage, missing input validation, insecure storage; when to use"
-tools: [PLACEHOLDER]   # YAML list, e.g. ["read"]
-model: "[PLACEHOLDER]"
----
-
-[PLACEHOLDER]
-=== C:\Users\tetahmaz\kiro\building-your-python-agent-kiro\.kiro\agents\style-reviewer.md
----
-name: style-reviewer
-description: "[PLACEHOLDER] вЂ” reviews application and test diffs for style violations; when to use"
-tools: [PLACEHOLDER]   # YAML list, e.g. ["read"]
-model: "[PLACEHOLDER]"
-resources: [PLACEHOLDER]   # preload the convention skills, e.g. ["skill://.kiro/skills/app-conventions/SKILL.md", "skill://.kiro/skills/test-conventions/SKILL.md"]
----
-
-[PLACEHOLDER]
-=== C:\Users\tetahmaz\kiro\building-your-python-agent-kiro\.kiro\skills\app-conventions\SKILL.md
----
-name: "app-conventions"
-description: "[PLACEHOLDER] вЂ” must name a concrete trigger, not the .py extension"
----
-
-## Rules
-[PLACEHOLDER]
-## Template
-[PLACEHOLDER]
-=== C:\Users\tetahmaz\kiro\building-your-python-agent-kiro\.kiro\skills\architecture-guidelines\SKILL.md
----
-name: "architecture-guidelines"
-description: "[PLACEHOLDER] вЂ” load when reviewing architecture (layered architecture, repository pattern, configuration, dependency injection)"
----
-
-[PLACEHOLDER]
-=== C:\Users\tetahmaz\kiro\building-your-python-agent-kiro\.kiro\skills\review-pr\SKILL.md
----
-name: "review-pr"
-description: "[PLACEHOLDER] вЂ” explicit invocation with /review-pr"
----
-
-[PLACEHOLDER]
-=== C:\Users\tetahmaz\kiro\building-your-python-agent-kiro\.kiro\skills\test-conventions\SKILL.md
----
-name: "test-conventions"
-description: "[PLACEHOLDER] вЂ” must name a concrete trigger, not the .py extension"
----
-
-## Rules
-[PLACEHOLDER]
-## Template
-[PLACEHOLDER]
 
 Thought complete
 I'm checking the diff's hunk header against the actual line count in the test file, and counting through each added line — imports, the mock setup, the service call, and assertion — I get 13 lines while the header claims only 11, which is a discrepancy worth flagging. Looking for real issues: `is_loading` mutable state isn't an ADR violation, the string forward reference to `RideRepository` is unresolved but not against any rule, and the test only covers the happy path without checking that `is_loading` resets — I shouldn't invent violations beyond what's actually there. I can't see surrounding repo context for these files, so I'll work with what's given, make a single pass, and avoid modifying anything while producing the review.
@@ -197,4 +135,3 @@ My review found no security or architecture blockers. Style rules weren't checke
 I can still post the review as a plain comment. I'd need the repo and PR number, and I'd need gh to be installed and authenticated.
 -->
 
-[PLACEHOLDER]

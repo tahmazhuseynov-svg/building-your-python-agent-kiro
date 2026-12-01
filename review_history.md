@@ -63,3 +63,8 @@
 - PR: #5 pr-05-mixed.diff
 - Top finding: Hardcoded payments token PAYMENTS_TOKEN in src/payment_service.py (ADR-002)
 - Severity: HIGH
+- Date: 2026-12-01
+- PR: #3 pr-03-security.diff
+- Top finding: Hardcoded production API key and admin credentials in src/api_client.py
+- Severity: HIGH
+
