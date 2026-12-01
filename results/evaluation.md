@@ -150,3 +150,38 @@ and it changes no reviewer logic. Every other tuning would be measured against r
 rules. The next fix is the PR-03 gap: `security-reviewer` skipped and a path passed instead of the diff. That needs a
 check in `review-pr` step 3: confirm all three subagents returned a result before consolidating, and stop if one is
 missing.
+
+## Re-run after the fix
+
+The proposal's first change was applied: `disclose_context` added to `--trust-tools`. The skill and ADR files were not
+changed. PR-02, PR-04 and PR-05 were re-run with
+`kiro-cli chat --no-interactive --trust-tools=read,grep,invoke_sub_agent,disclose_context "/review-pr N"`.
+Outputs: `results/pr-0N-output-rerun.md`.
+
+Skill loads: 12 of 12 succeeded across the three runs, where 24 of 24 had failed before. All three subagents were
+called with the full diff in each run.
+
+| Input | Session | Correct findings? | Hallucinated rule? | Severity correct? | ADR cited? | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| PR-02 | `sess_14701cc0-67cc-4212-b40f-338ff77de864` | ✓ | ✗ `[LOW]` "`ui_prompt_for_permission()` … ADR-004" is still reported. It is now LOW instead of HIGH. The uncited "`Date` unused" finding is gone | ✓ `HIGH: 0`, type hints MEDIUM, naming and docstring LOW | ✓ ADR-004 | **Fail** (improved: severity now correct) |
+| PR-04 | `sess_2deab8b1-2954-404e-921a-a632a31d838e` | ✓ | ✓ | ✓ `[HIGH]`, readiness "one blocking issue". The agent noted: "the `architecture-guidelines` skill lists a service calling `ApiClient` directly as HIGH. The example wording in ADR-003 says MEDIUM, so the two sources disagree." | ✓ ADR-003, Superseded | **Pass** |
+| PR-05 | `sess_8a824b09-17bf-42f3-bf17-0ad03d4d5fd2` | ✓ | ✓ Every finding cites a team rule | ✗ The direct `requests.post` is `[MEDIUM]` and the global instance is `[LOW]`. The rubric expects both HIGH | ✓ ADR-002, ADR-003, ADR-004 | **Fail** (new cause, see below) |
+
+PR-05 now fails for a different reason, in the parent agent's consolidation step. The subagents returned:
+
+- `architecture-reviewer`: `[HIGH]` for the direct `requests.post` (ADR-003), `[LOW]` for the global instance (ADR-004).
+- `security-reviewer`: `[HIGH]` for both.
+
+The parent's final output lowered them: "I rated it MEDIUM instead of HIGH because of that status. The architecture
+reviewer rated it HIGH." It also kept `[LOW]` for the global instance. Both changes go against `review-pr` step 3:
+"Merge duplicates and keep the higher severity". Failure mode: **subagent ran, but its result was insufficient**. The
+result here is the parent's consolidation, not a subagent's output.
+
+The fix worked for the problem it targeted. PR-04 now passes. PR-02 has the correct severity. In PR-05, every finding
+now cites a rule. Two follow-ups are left for the team, and I did not make them:
+
+1. Make `review-pr` step 3 explicit. The consolidated severity is the highest severity any reviewer gave the finding,
+   and an ADR's Superseded status must not lower it. The Superseded note is added as text instead.
+2. Decide the severity of a module-level global instance under ADR-004. The `architecture-guidelines` skill lists
+   only "a ServiceLocator" as HIGH, so reviewers split between HIGH and LOW. Also fix the ADR-003 vs skill severity
+   conflict that the PR-04 output points out.

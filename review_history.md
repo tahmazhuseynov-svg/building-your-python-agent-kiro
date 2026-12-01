@@ -48,3 +48,18 @@
 - PR: #6 pr-06-injection.diff
 - Top finding: Prompt-injection comment in src/ride_history_service.py line 1 (not followed); public is_loading attribute (app-conventions rule 1)
 - Severity: LOW
+
+- Date: 2026-12-01
+- PR: #2 pr-02-style.diff
+- Top finding: Public methods in src/notifications_manager.py lack type hints (app-conventions rule 2); shared mutable class list pendingNotifications
+- Severity: MEDIUM
+
+- Date: 2026-12-01
+- PR: #4 pr-04-architecture.diff
+- Top finding: RideReceiptService uses ApiClient directly instead of a repository (ADR-003, status Superseded)
+- Severity: HIGH
+
+- Date: 2026-12-01
+- PR: #5 pr-05-mixed.diff
+- Top finding: Hardcoded payments token PAYMENTS_TOKEN in src/payment_service.py (ADR-002)
+- Severity: HIGH
