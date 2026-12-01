@@ -68,3 +68,12 @@
 - Top finding: Hardcoded production API key and admin credentials in src/api_client.py
 - Severity: HIGH
 
+
+- Date: 2026-12-01
+- PR: #1 pr-01-clean
+- Top finding: none
+- Severity: None
+- Date: 2026-12-01
+- PR: #2 pr-02-style.diff
+- Top finding: Singleton slot 'Instance = None' in src/notifications_manager.py (ADR-004)
+- Severity: HIGH

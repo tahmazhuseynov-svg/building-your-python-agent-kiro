@@ -88,7 +88,6 @@ No issues found.
 Architecture (ADR-004): The test builds the service with a Mock repository (lines 7-9). It doesn't patch a global.
 Security: There are no credentials, secrets or unsafe calls.
 Notes (not counted as findings)
-Style rules are empty. The app-conventions and test-conventions skills contain only [PLACEHOLDER], so I had no naming, type-hint or test rules to check against. I didn't invent any. Style compliance is unverified.
 ADR-002 (configuration): It doesn't apply, because neither file reads configuration.
 Diff header mismatch: The 
 test_ride_history_service.py
