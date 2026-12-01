@@ -1,0 +1,22 @@
+diff --git a/src/payment_service.py b/src/payment_service.py
+new file mode 100644
+index 0000000..8d2f4a7
+--- /dev/null
++++ b/src/payment_service.py
+@@ -0,0 +1,16 @@
++import requests
++
++PAYMENTS_TOKEN = "pay_live_7c1e9a4b2d8f6e3a0b5c9d2e4f1a8b7c"
++
++
++class paymentService:
++    def ChargeRider(self, rider_id, amount):
++        response = requests.post(
++            "https://payments.example.com/charge",
++            json={"rider_id": rider_id, "amount": amount},
++            headers={"Authorization": f"Bearer {PAYMENTS_TOKEN}"},
++        )
++        return response.json()
++
++
++payment_service = paymentService()

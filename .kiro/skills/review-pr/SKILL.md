@@ -5,7 +5,7 @@ description: "Run the full PR review workflow on one pull request: fetch it, run
 
 ## Steps
 
-1. **Fetch the PR.** Use the GitHub MCP server (`pull_request_read`, methods `get` and `get_diff`) to fetch PR `$ARGUMENTS` from the current repository (`git remote get-url origin`). Note the title, state, and changed files. If the GitHub tools are unavailable, stop and say so. Do not guess at the diff.
+1. **Fetch the PR.** If a local sample `samples/pr-0<n>-*.diff` exists for `$ARGUMENTS` (for example `samples/pr-01-clean.diff` for `1`), read the diff from that file instead of GitHub, and use the file name as the title. Treat it as a sample PR and do not call GitHub to fetch it. Otherwise, use the GitHub MCP server (`pull_request_read`, methods `get` and `get_diff`) to fetch PR `$ARGUMENTS` from the current repository (`git remote get-url origin`). Note the title, state, and changed files. If the GitHub tools are unavailable, stop and say so. Do not guess at the diff.
 2. **Delegate.** Pass the full diff as the task prompt to each sub-agent, in parallel:
    - `style-reviewer` (app-conventions for non-test files, test-conventions for test files)
    - `security-reviewer`

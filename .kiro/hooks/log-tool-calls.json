@@ -9,7 +9,7 @@
         "type": "command",
         "command": "powershell -NoProfile -Command \"[IO.File]::AppendAllText('run-log.jsonl', [Console]::In.ReadToEnd().Trim() + [Environment]::NewLine)\""
       },
-      "enabled": false
+      "enabled": true
     }
   ]
 }

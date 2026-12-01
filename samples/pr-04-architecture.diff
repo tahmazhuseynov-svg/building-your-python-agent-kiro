@@ -1,0 +1,21 @@
+diff --git a/src/ride_receipt_service.py b/src/ride_receipt_service.py
+new file mode 100644
+index 0000000..5e1b9c2
+--- /dev/null
++++ b/src/ride_receipt_service.py
+@@ -0,0 +1,15 @@
++from src.api_client import ApiClient
++
++
++class RideReceiptService:
++    """Builds receipts for a rider's recent trips."""
++
++    def __init__(self, api_client: ApiClient) -> None:
++        self._api_client = api_client
++
++    def recent_receipts(self) -> list[dict]:
++        rides = self._api_client.get("/rides/recent")["rides"]
++        return [
++            {"ride_id": ride["id"], "total": ride["fare"] + ride["tip"]}
++            for ride in rides
++        ]
